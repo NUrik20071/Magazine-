@@ -512,7 +512,8 @@ function Catalog() {
   useEffect(() => {
     const syncProductFromUrl = () => {
       const slug = new URL(window.location.href).searchParams.get('product');
-      setSelectedProduct(slug ? products.find((item) => item.slug === slug) ?? null : null);
+      const key = slug?.trim().toLocaleLowerCase('ru');
+      setSelectedProduct(key ? products.find((item) => item.slug?.trim().toLocaleLowerCase('ru') === key || item.name?.trim().toLocaleLowerCase('ru') === key) ?? null : null);
     };
     syncProductFromUrl();
     window.addEventListener('popstate', syncProductFromUrl);
