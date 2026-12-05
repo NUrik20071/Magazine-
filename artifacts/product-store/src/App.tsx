@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode, type MouseEvent, type TouchEvent } from 'react';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { ClerkProvider, SignIn, SignUp, useAuth, useClerk, useUser } from '@clerk/react';
@@ -403,13 +404,13 @@ function StorefrontBlocks({ blocks }: { blocks: StorefrontBlock[] }) {
   })}</section>;
 }
 function ProductDetailModal({ product, onClose, onAdd }: { product: Product; onClose: () => void; onAdd: (product: Product) => void }) {
-  return <div className="product-detail-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+  return createPortal(<div className="product-detail-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <section className="product-detail" role="dialog" aria-modal="true" aria-label={product.name}>
       <button className="product-detail-close" onClick={onClose} aria-label="Закрыть карточку"><X /></button>
       <div className="product-detail-gallery"><div className="product-detail-thumbs"><button className="active"><img src={product.imageUrl || '/images/orbit-vase.png'} alt="" /></button></div><div className="product-detail-main-image">{isVideoMedia(product.imageUrl || '') ? <video src={normalizeSourceUrl(product.imageUrl)} autoPlay muted loop controls playsInline /> : <img src={product.imageUrl || '/images/orbit-vase.png'} alt={product.name} />}</div></div>
       <div className="product-detail-info"><span className="eyebrow">{product.category}</span><h1>{product.name}</h1><div className="product-detail-price">{money(product.price)}</div>{product.badge && <span className="badge detail-badge">{product.badge}</span>}<p>{product.description || 'Подробности о товаре уточняйте у продавца.'}</p><div className="product-detail-benefits"><span>✓ Ручной отбор предметов</span><span>✓ Доставка по Казахстану</span><span>✓ Заказ подтверждается вручную</span></div><button className="primary-button product-detail-add" onClick={() => { onAdd(product); onClose(); }}><ShoppingBag size={17} /> Добавить в корзину</button><button className="secondary-button product-detail-back" onClick={onClose}>Вернуться в каталог</button></div>
     </section>
-  </div>;
+  </div>, document.body);
 }
 
 function Catalog() {
