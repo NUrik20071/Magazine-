@@ -242,7 +242,7 @@ function CartDrawer({ items, onClose, onQty, onRemove, onOrderSubmitted }: {
     } catch (error) { setOrderError(error instanceof Error ? error.message : 'Ошибка отправки. Попробуйте ещё раз.'); }
     finally { setSending(false); }
   }
-  return <div className="drawer-backdrop" data-element-id="cart-panel" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+  return createPortal(<div className="drawer-backdrop" data-element-id="cart-panel" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Корзина">
       <div className="drawer-head"><h2>Ваша корзина</h2><button className="plain-icon" onClick={onClose} aria-label="Закрыть корзину" data-testid="button-close-cart"><X /></button></div>
       {orderSuccess && <div className="order-success" role="status"><Check size={18} />{orderSuccess}</div>}
@@ -273,7 +273,7 @@ function CartDrawer({ items, onClose, onQty, onRemove, onOrderSubmitted }: {
         </form>}
       </>}
     </aside>
-  </div>;
+  </div>, document.body);
 }
 
 
